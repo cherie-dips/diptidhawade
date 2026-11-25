@@ -240,17 +240,14 @@ export const myProjects = [
     ],
   },
   {
-    title: 'ConcurrentFS — Crash-Safe File System in C++',
-    slug: 'concurrentfs',
+    title: 'Borg Scheduler — Google\'s Cluster Scheduler in C++',
+    slug: 'borg-scheduler',
     categories: ['Systems'],
-    desc: 'A file system written from scratch in C++17 that lives inside one ordinary file, with its own inodes, free-space bitmaps, directories, block cache and write-ahead log. Many threads can use it at once, and it survives being killed in the middle of a write.',
+    desc: 'The scheduler from Google\'s Borg paper (EuroSys 2015), written in C++17 and running a small live cluster you control from the browser. A Borgmaster places jobs on five Borglet machines, and every task runs as a real process in its own Linux cgroup.',
     subdesc:
-      'Built stage by stage from OSTEP: per-inode reader/writer locks with hand-over-hand path lookup, a sharded LRU block cache, and redo-only crash recovery with group commit. Killed at 500 points in crash tests with fsck clean every time, and 16 concurrent threads run with zero ThreadSanitizer reports.',
-    href: 'https://github.com/cherie-dips/FileSystem',
-    website: 'https://cherie-dips.github.io/FileSystem/',
-    websiteLabel: 'Docs',
-    spotlight: '/assets/projects/ConcurrentFS.png',
-    thumbnail: '/assets/projects/ConcurrentFS-1600.png',
+      'The scheduler does feasibility checks, three scoring policies, priority preemption, fair turns between users and the paper\'s speed-ups (score cache, equivalence classes, relaxed randomization). Around it are quotas, rolling updates and five Borgmaster replicas with failover, plus a simulator that packs a slice of Google\'s public cluster trace (12,480 machines).',
+    href: 'https://github.com/cherie-dips/Borg-Scheduler',
+    spotlight: '/assets/projects/borg-scheduler.png',
     tags: [
       {
         id: 1,
@@ -259,17 +256,17 @@ export const myProjects = [
       },
       {
         id: 2,
-        name: 'Concurrency',
+        name: 'Distributed Systems',
         path: 'assets/tailwindcss.png',
       },
       {
         id: 3,
-        name: 'Write-Ahead Log',
+        name: 'Scheduling',
         path: '/assets/typescript.png',
       },
       {
         id: 4,
-        name: 'Crash Recovery',
+        name: 'Docker',
         path: '/assets/framer.png',
       },
     ],
@@ -358,6 +355,41 @@ export const myProjects = [
         id: 2,
         name: 'PyTorch',
         path: 'assets/tailwindcss.png',
+      },
+    ],
+  },
+  {
+    title: 'ConcurrentFS — Crash-Safe File System in C++',
+    slug: 'concurrentfs',
+    categories: ['Systems'],
+    desc: 'A file system written from scratch in C++17 that lives inside one ordinary file, with its own inodes, free-space bitmaps, directories, block cache and write-ahead log. Many threads can use it at once, and it survives being killed in the middle of a write.',
+    subdesc:
+      'Built stage by stage from OSTEP: per-inode reader/writer locks with hand-over-hand path lookup, a sharded LRU block cache, and redo-only crash recovery with group commit. Killed at 500 points in crash tests with fsck clean every time, and 16 concurrent threads run with zero ThreadSanitizer reports.',
+    href: 'https://github.com/cherie-dips/FileSystem',
+    website: 'https://cherie-dips.github.io/FileSystem/',
+    websiteLabel: 'Docs',
+    spotlight: '/assets/projects/ConcurrentFS.png',
+    thumbnail: '/assets/projects/ConcurrentFS-1600.png',
+    tags: [
+      {
+        id: 1,
+        name: 'C++17',
+        path: '/assets/react.svg',
+      },
+      {
+        id: 2,
+        name: 'Concurrency',
+        path: 'assets/tailwindcss.png',
+      },
+      {
+        id: 3,
+        name: 'Write-Ahead Log',
+        path: '/assets/typescript.png',
+      },
+      {
+        id: 4,
+        name: 'Crash Recovery',
+        path: '/assets/framer.png',
       },
     ],
   },
