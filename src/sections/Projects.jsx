@@ -8,7 +8,7 @@ const ALL = "All";
 
 /**
  * Where each project sits. The first is large; the second sits beside it, lower down; the rest
- * follow in pairs whose offsets alternate (a, then b), and a last unpaired project is centred.
+ * follow in pairs (a, then b), and a last unpaired project is the "solo".
  * projects.css turns these names into columns and offsets for each screen width.
  */
 function slotFor(index, count) {
@@ -21,7 +21,7 @@ function slotFor(index, count) {
 }
 
 /** On a laptop the left and right columns flow separately, so a tall project never leaves a gap beside it. */
-const LEFT = new Set(["big", "a1", "b1"]);
+const LEFT = new Set(["big", "a1", "b1", "solo"]);
 const RIGHT = new Set(["side", "a2", "b2"]);
 
 export default function Projects() {
@@ -71,7 +71,6 @@ export default function Projects() {
       <div className="wrap grid12 projects-list">
         <div className="projects-col projects-col--left">{cards.filter(({ slot }) => LEFT.has(slot)).map(render)}</div>
         <div className="projects-col projects-col--right">{cards.filter(({ slot }) => RIGHT.has(slot)).map(render)}</div>
-        {cards.filter(({ slot }) => slot === "solo").map(render)}
       </div>
 
       {expandedImage && (
