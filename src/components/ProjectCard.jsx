@@ -75,12 +75,13 @@ function ProjectMedia({ project, name, onExpandImage }) {
  * One project, with no frame around it: picture, categories (and award), name, what it is, both
  * paragraphs, links and the stack. `slot` sets its size and place in the staggered layout.
  */
-export default function ProjectCard({ project, slot, onExpandImage }) {
+export default function ProjectCard({ project, slot, order, onExpandImage }) {
   const [name, subtitle] = project.title.split(" — ");
   const kicker = [...(project.categories ?? []), project.award].filter(Boolean).join(" · ");
 
+  // `order` keeps the list order on tablets and phones, where the two laptop columns dissolve
   return (
-    <article className={`project project--${slot}`}>
+    <article className={`project project--${slot}`} style={{ order }}>
       <ProjectMedia project={project} name={name} onExpandImage={onExpandImage} />
 
       {kicker && <p className="project-kicker">{kicker}</p>}

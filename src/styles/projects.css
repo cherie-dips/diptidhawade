@@ -172,38 +172,59 @@
 
 /* ── Placement (laptop): columns and offsets per slot ───────────────────── */
 
+/* The left and right columns each flow on their own instead of sharing rows, so every project
+   sits the same distance below the one above it, however tall its neighbour is. Each column is
+   a subgrid, so projects still line up with the page's 12 columns. */
+.projects-col {
+  display: grid;
+  grid-template-columns: subgrid;
+  align-content: start;
+  min-width: 0;
+}
+
+.projects-col--left {
+  grid-column: 1 / 8;
+}
+
+.projects-col--right {
+  grid-column: 8 / 13;
+}
+
+/* Left column: page columns 1–7 */
 .project--big {
   grid-column: 1 / 8;
 }
 
-.project--side {
-  grid-column: 9 / 13;
-  margin-top: 104px;
-}
-
 .project--a1 {
   grid-column: 2 / 7;
-  margin-top: 136px;
-}
-
-.project--a2 {
-  grid-column: 8 / 12;
-  margin-top: 240px;
+  margin-top: 120px;
 }
 
 .project--b1 {
   grid-column: 1 / 6;
-  margin-top: 136px;
+  margin-top: 120px;
+}
+
+/* Right column: page columns 8–12, numbered 1–5 inside it; it starts lower than the left */
+.project--side {
+  grid-column: 2 / 6;
+  margin-top: 176px;
+}
+
+.project--a2 {
+  grid-column: 1 / 5;
+  margin-top: 120px;
 }
 
 .project--b2 {
-  grid-column: 8 / 13;
-  margin-top: 64px;
+  grid-column: 1 / 6;
+  margin-top: 120px;
 }
 
+/* A last unpaired project goes below both columns, centred */
 .project--solo {
   grid-column: 4 / 10;
-  margin-top: 136px;
+  margin-top: 120px;
 }
 
 /* Tablet: the large one takes the full width, the rest pair up left and right */
@@ -214,6 +235,11 @@
 
   .projects-side {
     grid-column: 7 / 13;
+  }
+
+  /* The laptop columns dissolve: projects join the page grid again, in list order */
+  .projects-col {
+    display: contents;
   }
 
   .project--big {
@@ -248,6 +274,10 @@
   .projects-side {
     margin-top: 20px;
     padding-bottom: 0;
+  }
+
+  .projects-col > .project {
+    grid-column: 1 / -1;
   }
 
   .project.project {

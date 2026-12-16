@@ -271,7 +271,40 @@ export const myProjects = [
     ],
   },
   {
-    title: 'Vision-Based Grasping with a Reconfigurable Gripper',
+    title: 'Interview.ai — SDE Prep with an AI Study Assistant',
+    slug: 'interview-ai',
+    categories: ['Full-stack', 'AI / ML'],
+    desc: 'An interview-prep platform with a 265-topic SDE roadmap (DSA, System Design, OS, CN, DBMS and more) paced into a personal calendar, plus course notes with an Ask AI tutor. Its Study AI tab answers questions from your own uploaded notes, including handwritten photos, citing the exact file and page.',
+    subdesc:
+      'A LlamaIndex RAG pipeline reads notes with Sarvam Vision OCR, runs hybrid keyword and vector search in Neon Postgres (pgvector), reranks with a cross-encoder, and has Gemini write grounded answers in English or 10 Indian languages. It also generates flashcards, quizzes and exam revision plans with spaced repetition.',
+    href: 'https://github.com/cherie-dips/Interview.ai',
+    website: 'https://cherie-dips.github.io/Interview.ai/',
+    spotlight: '/assets/projects/interview-ai.png',
+    tags: [
+      {
+        id: 1,
+        name: 'React',
+        path: '/assets/react.svg',
+      },
+      {
+        id: 2,
+        name: 'FastAPI',
+        path: 'assets/tailwindcss.png',
+      },
+      {
+        id: 3,
+        name: 'LlamaIndex',
+        path: '/assets/typescript.png',
+      },
+      {
+        id: 4,
+        name: 'pgvector',
+        path: '/assets/framer.png',
+      },
+    ],
+  },
+  {
+    title: 'Vision-Based Robotic Grasping',
     slug: 'vision-grasping',
     categories: ['Robotics', 'AI / ML'],
     desc: 'A computer vision pipeline that lets a soft fin-ray gripper (4 fingers, or 2 with two removed) handle objects it has never seen. From camera images alone, it decides which gripper configuration to use, where to grasp and how hard to squeeze, tested on 31 everyday objects.',
@@ -301,39 +334,6 @@ export const myProjects = [
       {
         id: 4,
         name: 'PyBullet',
-        path: '/assets/framer.png',
-      },
-    ],
-  },
-  {
-    title: 'Interview.ai — SDE Prep with an AI Study Assistant',
-    slug: 'interview-ai',
-    categories: ['Full-stack', 'AI / ML'],
-    desc: 'An interview-prep platform with a 265-topic SDE roadmap (DSA, System Design, OS, CN, DBMS and more) paced into a personal calendar, plus course notes with an Ask AI tutor. Its Study AI tab answers questions from your own uploaded notes, including handwritten photos, citing the exact file and page.',
-    subdesc:
-      'A LlamaIndex RAG pipeline reads notes with Sarvam Vision OCR, runs hybrid keyword and vector search in Neon Postgres (pgvector), reranks with a cross-encoder, and has Gemini write grounded answers in English or 10 Indian languages. It also generates flashcards, quizzes and exam revision plans with spaced repetition.',
-    href: 'https://github.com/cherie-dips/Interview.ai',
-    website: 'https://cherie-dips.github.io/Interview.ai/',
-    spotlight: '/assets/projects/interview-ai.png',
-    tags: [
-      {
-        id: 1,
-        name: 'React',
-        path: '/assets/react.svg',
-      },
-      {
-        id: 2,
-        name: 'FastAPI',
-        path: 'assets/tailwindcss.png',
-      },
-      {
-        id: 3,
-        name: 'LlamaIndex',
-        path: '/assets/typescript.png',
-      },
-      {
-        id: 4,
-        name: 'pgvector',
         path: '/assets/framer.png',
       },
     ],

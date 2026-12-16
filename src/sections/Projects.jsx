@@ -20,6 +20,10 @@ function slotFor(index, count) {
   return `${cycle}${(k % 2) + 1}`;
 }
 
+/** On a laptop the left and right columns flow separately, so a tall project never leaves a gap beside it. */
+const LEFT = new Set(["big", "a1", "b1"]);
+const RIGHT = new Set(["side", "a2", "b2"]);
+
 export default function Projects() {
   const [filter, setFilter] = useState(ALL);
   const [expandedImage, setExpandedImage] = useState(null);
@@ -36,6 +40,10 @@ export default function Projects() {
   }, [expandedImage]);
 
   const visible = filter === ALL ? myProjects : myProjects.filter((project) => project.categories?.includes(filter));
+  const cards = visible.map((project, i) => ({ project, i, slot: slotFor(i, visible.length) }));
+  const render = ({ project, i, slot }) => (
+    <ProjectCard key={project.slug} project={project} slot={slot} order={i} onExpandImage={setExpandedImage} />
+  );
 
   return (
     <section className="projects" aria-labelledby="projects-title">
@@ -61,14 +69,9 @@ export default function Projects() {
       </div>
 
       <div className="wrap grid12 projects-list">
-        {visible.map((project, i) => (
-          <ProjectCard
-            key={project.slug}
-            project={project}
-            slot={slotFor(i, visible.length)}
-            onExpandImage={setExpandedImage}
-          />
-        ))}
+        <div className="projects-col projects-col--left">{cards.filter(({ slot }) => LEFT.has(slot)).map(render)}</div>
+        <div className="projects-col projects-col--right">{cards.filter(({ slot }) => RIGHT.has(slot)).map(render)}</div>
+        {cards.filter(({ slot }) => slot === "solo").map(render)}
       </div>
 
       {expandedImage && (
